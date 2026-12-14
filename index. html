@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Вишлист подарков Екатерины — 2 года</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF7F5;
+      --surface: #FFFFFF;
+      --text: #2C2624;
+      --muted: #847874;
+      --accent: #C98A82;
+      --accent-soft: #F5EAE8;
+      --border: #EDE5E1;
+      --free-bg: #EEF6F0;
+      --free-text: #3A7A4C;
+      --booked-bg: #F3EFEA;
+      --booked-text: #8C827D;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Manrope', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Шапка */
+    header {
+      text-align: center;
+      padding: 64px 20px 44px;
+    }
+
+    .date-badge {
+      display: inline-block;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 6px 16px;
+      border-radius: 99px;
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(40px, 6vw, 64px);
+      font-weight: 500;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 480px;
+      margin: 0 auto 28px;
+    }
+
+    /* Фильтры категорий */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 48px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 18px;
+      border-radius: 99px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    /* Разделы */
+    .category-section {
+      margin-bottom: 56px;
+    }
+
+    .category-header {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .category-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .category-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 600;
+    }
+
+    /* Сетка карточек */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(44, 38, 36, 0.06);
+    }
+
+    .card.is-booked {
+      opacity: 0.72;
+    }
+
+    .card-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #F4EFEA;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .emoji-fallback {
+      font-size: 64px;
+      display: none;
+    }
+
+    .card-badges {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .status-badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 99px;
+      background: var(--free-bg);
+      color: var(--free-text);
+    }
+
+    .card.is-booked .status-badge {
+      background: var(--booked-bg);
+      color: var(--booked-text);
+    }
+
+    .shop-badge {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text);
+      backdrop-filter: blur(4px);
+    }
+
+    .card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+
+    .card-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .card-price {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: auto;
+      margin-bottom: 16px;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-shop {
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+
+    .btn-shop:hover {
+      background: #ECD8D4;
+    }
+
+    .btn-select {
+      background: var(--text);
+      color: #fff;
+    }
+
+    .btn-select:hover {
+      background: #453D3A;
+    }
+
+    .card.is-booked .btn-select {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px 64px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--text);
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="date-badge">22 января · 2 года</div>
+    <h1>Вишлист <em>Екатерины</em></h1>
+    <p class="subtitle">Мы собрали идеи подарков, которым Катя будет очень рада. Выберите понравившийся вариант, чтобы подарки не повторялись.</p>
+  </header>
+
+  <main class="container">
+    <div class="filters" id="filters">
+      <button class="filter-btn active" data-cat="all">Все подарки</button>
+      <button class="filter-btn" data-cat="roleplay">Сюжетно-ролевые игры</button>
+      <button class="filter-btn" data-cat="creative">Творчество</button>
+      <button class="filter-btn" data-cat="learning">Развивающие игры</button>
+    </div>
+
+    <div id="wishlist-root"></div>
+  </main>
+
+  <footer>
+    Спасибо, что разделяете этот праздник с нами
+    <strong>С любовью ❤️</strong>
+  </footer>
+
+  <script>
+    // ==========================================
+    // СПИСОК ПОДАРКОВ (можно легко дополнять!)
+    // ==========================================
+    const GIFTS = [
+      {
+        id: "makeup-kit",
+        category: "roleplay",
+        categoryName: "Сюжетно-ролевые игры",
+        title: "Make Up Kit Детский набор косметики для девочек, игрушечный муляж",
+        price: "по ссылке",
+        shop: "Wildberries",
+        url: "https://www.wildberries.ru/catalog/805148424/detail.aspx?size=1204020706",
+        image: "https://wbbasket.ru",
+        emoji: "💄"
+      },
+      {
+        id: "kids-kitchen",
+        category: "roleplay",
+        categoryName: "Сюжетно-ролевые игры",
+        title: "Детская игровая кухня",
+        note: "Можно посмотреть на Авито в отличном состоянии",
+        price: "любой бюджет",
+        shop: "Авито / Любой",
+        url: "https://avito.ru",
+        image: "",
+        emoji: "🍳"
+      },
+      {
+        id: "robot-artist",
+        category: "creative",
+        categoryName: "Творчество",
+        title: "Умный робот-художник (автоматическое рисование + обучающие программы)",
+        price: "~ 2 800 ₽",
+        shop: "Ozon",
+        url: "https://ozon.ru/t/37ctmpx",
+        image: "https://ozone.ru",
+        emoji: "🤖"
+      },
+      {
+        id: "piano-cat",
+        category: "creative",
+        categoryName: "Творчество",
+        title: "Рыжий кот — Пианино детское музыкальное",
+        price: "по ссылке",
+        shop: "Wildberries",
+        url: "https://www.wildberries.ru/catalog/499539871/detail.aspx?size=694328305",
+        image: "https://wbbasket.ru",
+        emoji: "🎹"
+      },
+      {
+        id: "happy-dots",
+        category: "creative",
+        categoryName: "Творчество",
+        title: "HAPPY DOTS Большие точечные маркеры для детей для рисования",
+        price: "~ 1 600 ₽",
+        shop: "Wildberries",
+        url: "https://www.wildberries.ru/catalog/272933941/detail.aspx?size=421309403",
+        image: "https://wbbasket.ru",
+        emoji: "🖍"
+      },
+      {
+        id: "rc-cars",
+        category: "learning",
+        categoryName: "Развивающие игры",
+        title: "Машинки на пульте управления Happy Baby CRUSH BUMP",
+        price: "~ 4 000 ₽",
+        shop: "Ozon",
+        url: "https://ozon.ru/t/MClTSMd",
