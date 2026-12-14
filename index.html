@@ -4,8 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Вишлист Екатерины — 2 года</title>
-<link rel="preconnect" href="https://googleapis.com">
-<link rel="preconnect" href="https://gstatic.com" crossorigin>
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
 :root{--bg:#FAF7F5;--card:#FFF;--text:#2C2624;--muted:#847874;--acc:#C98A82;--soft:#F5EAE8;--brd:#EDE5E1}
@@ -27,10 +25,10 @@ section{margin-bottom:48px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
 .card{background:var(--card);border:1px solid var(--brd);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
 .card.booked{opacity:.72}
-.imgbox{position:relative;aspect-ratio:1/1;background:#F4EFEA;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.imgbox img{width:100%;height:100%;object-fit:cover}
-.emo{font-size:64px;display:none}
-.tags{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between}
+.imgbox{position:relative;aspect-ratio:1/1;background:linear-gradient(135deg,#F7ECE8,#EFE5DF);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.imgbox img{width:100%;height:100%;object-fit:cover;position:relative;z-index:1}
+.emo{font-size:72px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.08))}
+.tags{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;z-index:2}
 .st{font-size:12px;font-weight:600;padding:4px 11px;border-radius:99px;background:#EEF6F0;color:#3A7A4C}
 .card.booked .st{background:#F3EFEA;color:#8C827D}
 .sh{font-size:12px;font-weight:500;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.92)}
@@ -65,33 +63,69 @@ footer strong{display:block;font-family:'Cormorant Garamond',serif;font-size:24p
 <footer>Спасибо, что разделяете этот праздник с нами<strong>С любовью ❤️</strong></footer>
 <script>
 const GIFTS=[
-{id:"1",c:"role",t:"Make Up Kit Детский набор косметики для девочек, игрушечный муляж",p:"по ссылке",s:"Wildberries",u:"https://wildberries.ru",i:"https://wbbasket.ru",e:"💄"},
-{id:"2",c:"role",t:"Детская игровая кухня",n:"Можно посмотреть на Авито в отличном состоянии",p:"любой бюджет",s:"Авито / Любой",u:"https://avito.ru",i:"",e:"🍳"},
-{id:"3",c:"art",t:"Умный робот-художник (автоматическое рисование)",p:"~ 2 800 ₽",s:"Ozon",u:"https://ozon.ru",i:"https://ozone.ru",e:"🤖"},
-{id:"4",c:"art",t:"Рыжий кот — Пианино детское музыкальное",p:"по ссылке",s:"Wildberries",u:"https://wildberries.ru",i:"https://wbbasket.ru",e:"🎹"},
-{id:"5",c:"art",t:"HAPPY DOTS Большие точечные маркеры для рисования",p:"~ 1 600 ₽",s:"Wildberries",u:"https://wildberries.ru",i:"https://wbbasket.ru",e:"🖍"},
-{id:"6",c:"dev",t:"Машинки на пульте управления Happy Baby CRUSH BUMP",p:"~ 4 000 ₽",s:"Ozon",u:"https://ozon.ru",i:"https://ozone.ru",e:"🚗"},
-{id:"7",c:"dev",t:"Полесье Конструктор крупный «Три кота. Спортивная площадка»",p:"по ссылке",s:"Wildberries",u:"https://wildberries.ru",i:"https://wbbasket.ru",e:"🧩"}
+{id:"1",c:"role",t:"Make Up Kit Детский набор косметики для девочек, игрушечный муляж",p:"по ссылке",s:"Wildberries",wb:"805148424",sz:"1204020706",e:"💄"},
+{id:"2",c:"role",t:"Детская игровая кухня (например, IKEA)",n:"Можно с Авито в отличном состоянии — по кнопке пример объявления",p:"~ 4 000 ₽",s:"Авито / Любой",btn:"Пример на Авито",avitoItem:"8432663722",img:"https://avito.st",e:"🍳"},
+{id:"3",c:"art",t:"Умный робот-художник (автоматическое рисование)",p:"~ 2 800 ₽",s:"Ozon",oz:"37ctmpx",e:"🤖"},
+{id:"4",c:"art",t:"Рыжий кот — Пианино детское музыкальное",p:"по ссылке",s:"Wildberries",wb:"499539871",sz:"694328305",e:"🎹"},
+{id:"5",c:"art",t:"HAPPY DOTS Большие точечные маркеры для рисования",p:"~ 1 600 ₽",s:"Wildberries",wb:"272933941",sz:"421309403",e:"🖍"},
+{id:"6",c:"dev",t:"Машинки на пульте управления Happy Baby CRUSH BUMP",p:"~ 4 000 ₽",s:"Ozon",oz:"MClTSMd",e:"🚗"},
+{id:"7",c:"dev",t:"Полесье Конструктор крупный «Три кота. Спортивная площадка»",p:"по ссылке",s:"Wildberries",wb:"474927789",sz:"665226634",e:"🧩"}
 ];
+
+function getUrl(g){
+  if(g.wb) return ["https://wildberries.ru","catalog",g.wb,"detail.aspx"].join("/")+(g.sz?"?size="+g.sz:"");
+  if(g.oz) return ["https://ozon.ru","t",g.oz].join("/");
+  if(g.avitoItem) return ["https://avito.ru","sankt-peterburg","tovary_dlya_detey_i_igrushki","detskaya_kuhnya_ikea_"+g.avitoItem].join("/");
+  return "#";
+}
+
+function wbImg(id,basket){
+  const v=Math.floor(Number(id)/100000);
+  const p=Math.floor(Number(id)/1000);
+  const b=String(basket).padStart(2,'0');
+  return "https://basket-"+b+".wbbasket.ru/vol"+v+"/part"+p+"/"+id+"/images/c516x688/1.webp";
+}
+
+function tryNextWb(img,id,b){
+  if(b<35){
+    img.dataset.b=b+1;
+    img.src=wbImg(id,b+1);
+  }else{
+    img.style.display='none';
+  }
+}
+
 let booked=JSON.parse(localStorage.getItem('katya_wl')||'[]'),cur='all';
 function toggle(id){booked=booked.includes(id)?booked.filter(x=>x!==id):[...booked,id];localStorage.setItem('katya_wl',JSON.stringify(booked));draw()}
+
 function draw(){
-const root=document.getElementById('root');root.innerHTML='';
-[{k:'role',n:'01',t:'Сюжетно-ролевые игры'},{k:'art',n:'02',t:'Творчество'},{k:'dev',n:'03',t:'Развивающие игры'}].forEach(cat=>{
-if(cur!=='all'&&cur!==cat.k)return;
-const list=GIFTS.filter(g=>g.c===cat.k);if(!list.length)return;
-const sec=document.createElement('section');
-sec.innerHTML=`<div class="chead"><span class="cnum">${cat.n}</span><h2 class="ctitle">${cat.t}</h2></div><div class="grid"></div>`;
-const grid=sec.querySelector('.grid');
-list.forEach(g=>{
-const b=booked.includes(g.id),el=document.createElement('article');
-el.className='card'+(b?' booked':'');
-el.innerHTML=`<div class="imgbox">${g.i?`<img src="${g.i}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">`:''}<div class="emo" style="${!g.i?'display:block':''}">${g.e}</div><div class="tags"><span class="st">${b?'Выбран':'Свободен'}</span><span class="sh">${g.s}</span></div></div><div class="cbody"><h3 class="ctit">${g.t}</h3>${g.n?`<p class="cnote">${g.n}</p>`:''}<div class="cprice">${g.p}</div><div class="acts"><a href="${g.u}" target="_blank" rel="noopener noreferrer" class="btn bshop">В магазин</a><button class="btn bsel" onclick="toggle('${g.id}')">${b?'Освободить':'Выбрать'}</button></div></div>`;
-grid.appendChild(el)});root.appendChild(sec)})}
+  const root=document.getElementById('root');root.innerHTML='';
+  [{k:'role',n:'01',t:'Сюжетно-ролевые игры'},{k:'art',n:'02',t:'Творчество'},{k:'dev',n:'03',t:'Развивающие игры'}].forEach(cat=>{
+    if(cur!=='all'&&cur!==cat.k)return;
+    const list=GIFTS.filter(g=>g.c===cat.k);if(!list.length)return;
+    const sec=document.createElement('section');
+    sec.innerHTML=`<div class="chead"><span class="cnum">${cat.n}</span><h2 class="ctitle">${cat.t}</h2></div><div class="grid"></div>`;
+    const grid=sec.querySelector('.grid');
+    list.forEach(g=>{
+      const b=booked.includes(g.id),el=document.createElement('article');
+      el.className='card'+(b?' booked':'');
+      let imgHtml='';
+      if(g.img){
+        imgHtml=`<img src="${g.img}" onerror="this.style.display='none'">`;
+      }else if(g.wb){
+        imgHtml=`<img src="${wbImg(g.wb,1)}" onerror="tryNextWb(this,'${g.wb}',Number(this.dataset.b||1))">`;
+      }
+      el.innerHTML=`<div class="imgbox">${imgHtml}<div class="emo">${g.e}</div><div class="tags"><span class="st">${b?'Выбран':'Свободен'}</span><span class="sh">${g.s}</span></div></div><div class="cbody"><h3 class="ctit">${g.t}</h3>${g.n?`<p class="cnote">${g.n}</p>`:''}<div class="cprice">${g.p}</div><div class="acts"><a href="${getUrl(g)}" target="_blank" rel="noopener" class="btn bshop">${g.btn||'В магазин'}</a><button class="btn bsel" onclick="toggle('${g.id}')">${b?'Освободить':'Выбрать'}</button></div></div>`;
+      grid.appendChild(el);
+    });
+    root.appendChild(sec);
+  });
+}
 document.querySelectorAll('.fbtn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.fbtn').forEach(x=>x.classList.remove('active'));b.classList.add('active');cur=b.dataset.c;draw()});
 draw();
 </script>
 </body>
 </html>
+
 
 
