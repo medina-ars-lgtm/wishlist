@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Вишлист Екатерины — 2 года</title>
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
 :root{--bg:#FAF7F5;--card:#FFF;--text:#2C2624;--muted:#847874;--acc:#C98A82;--soft:#F5EAE8;--brd:#EDE5E1}
@@ -84,11 +86,12 @@ const grid=sec.querySelector('.grid');
 list.forEach(g=>{
 const b=booked.includes(g.id),el=document.createElement('article');
 el.className='card'+(b?' booked':'');
-el.innerHTML=`<div class="imgbox">${g.i?`<img src="${g.i}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">`:''}<div class="emo" style="${!g.i?'display:block':''}">${g.e}</div><div class="tags"><span class="st">${b?'Выбран':'Свободен'}</span><span class="sh">${g.s}</span></div></div><div class="cbody"><h3 class="ctit">${g.t}</h3>${g.n?`<p class="cnote">${g.n}</p>`:''}<div class="cprice">${g.p}</div><div class="acts"><a href="${g.u}" target="_blank" class="btn bshop">В магазин</a><button class="btn bsel" onclick="toggle('${g.id}')">${b?'Освободить':'Выбрать'}</button></div></div>`;
+el.innerHTML=`<div class="imgbox">${g.i?`<img src="${g.i}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">`:''}<div class="emo" style="${!g.i?'display:block':''}">${g.e}</div><div class="tags"><span class="st">${b?'Выбран':'Свободен'}</span><span class="sh">${g.s}</span></div></div><div class="cbody"><h3 class="ctit">${g.t}</h3>${g.n?`<p class="cnote">${g.n}</p>`:''}<div class="cprice">${g.p}</div><div class="acts"><a href="${g.u}" target="_blank" rel="noopener noreferrer" class="btn bshop">В магазин</a><button class="btn bsel" onclick="toggle('${g.id}')">${b?'Освободить':'Выбрать'}</button></div></div>`;
 grid.appendChild(el)});root.appendChild(sec)})}
 document.querySelectorAll('.fbtn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.fbtn').forEach(x=>x.classList.remove('active'));b.classList.add('active');cur=b.dataset.c;draw()});
 draw();
 </script>
 </body>
 </html>
+
 
