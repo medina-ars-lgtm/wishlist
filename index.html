@@ -63,13 +63,13 @@ footer strong{display:block;font-family:'Cormorant Garamond',serif;font-size:24p
 <footer>Спасибо, что разделяете этот праздник с нами<strong>С любовью ❤️</strong></footer>
 <script>
 const GIFTS=[
-{id:"1",c:"role",t:"Make Up Kit Детский набор косметики для девочек, игрушечный муляж",p:"по ссылке",s:"Wildberries",wb:"805148424",sz:"1204020706",e:"💄"},
-{id:"2",c:"role",t:"Детская игровая кухня (например, IKEA)",n:"Можно с Авито в отличном состоянии — по кнопке пример объявления",p:"~ 4 000 ₽",s:"Авито / Любой",btn:"Пример на Авито",avitoItem:"8432663722",img:"https://avito.st",e:"🍳"},
-{id:"3",c:"art",t:"Умный робот-художник (автоматическое рисование)",p:"~ 2 800 ₽",s:"Ozon",oz:"37ctmpx",e:"🤖"},
-{id:"4",c:"art",t:"Рыжий кот — Пианино детское музыкальное",p:"по ссылке",s:"Wildberries",wb:"499539871",sz:"694328305",e:"🎹"},
-{id:"5",c:"art",t:"HAPPY DOTS Большие точечные маркеры для рисования",p:"~ 1 600 ₽",s:"Wildberries",wb:"272933941",sz:"421309403",e:"🖍"},
-{id:"6",c:"dev",t:"Машинки на пульте управления Happy Baby CRUSH BUMP",p:"~ 4 000 ₽",s:"Ozon",oz:"MClTSMd",e:"🚗"},
-{id:"7",c:"dev",t:"Полесье Конструктор крупный «Три кота. Спортивная площадка»",p:"по ссылке",s:"Wildberries",wb:"474927789",sz:"665226634",e:"🧩"}
+{id:"1",c:"role",t:"Make Up Kit Детский набор косметики для девочек, игрушечный муляж",p:"по ссылке",s:"Wildberries",wb:"805148424",sz:"1204020706",bStart:34,e:"💄"},
+{id:"2",c:"role",t:"Детская игровая кухня (например, IKEA)",n:"Можно с Авито в отличном состоянии — по кнопке пример объявления",p:"~ 4 000 ₽",s:"Авито / Любой",btn:"Пример на Авито",avitoItem:"8432663722",imgParts:["70.img.avito.st","image","1","1.7VrTeLa4QbPlz8O-hXfRNdzYQ7Vt2cOl5dRDsWPRSbll.1DquLParhyjHyM92a_Gco_u8lthIwAwV-c5rVDWzNUE"],e:"🍳"},
+{id:"3",c:"art",t:"Умный робот-художник (автоматическое рисование)",p:"~ 2 800 ₽",s:"Ozon",oz:"37ctmpx",imgParts:["ir.ozone.ru","s3","multimedia-1-o","c1000","12331728312.jpg"],e:"🤖"},
+{id:"4",c:"art",t:"Рыжий кот — Пианино детское музыкальное",p:"по ссылке",s:"Wildberries",wb:"499539871",sz:"694328305",bStart:22,e:"🎹"},
+{id:"5",c:"art",t:"HAPPY DOTS Большие точечные маркеры для рисования",p:"~ 1 600 ₽",s:"Wildberries",wb:"272933941",sz:"421309403",bStart:15,e:"🖍"},
+{id:"6",c:"dev",t:"Машинки на пульте управления Happy Baby CRUSH BUMP",p:"~ 4 000 ₽",s:"Ozon",oz:"MClTSMd",imgParts:["ir.ozone.ru","s3","multimedia-1-i","c1000","11976594570.jpg"],e:"🚗"},
+{id:"7",c:"dev",t:"Полесье Конструктор крупный «Три кота. Спортивная площадка»",p:"по ссылке",s:"Wildberries",wb:"474927789",sz:"665226634",bStart:21,e:"🧩"}
 ];
 
 function getUrl(g){
@@ -87,7 +87,7 @@ function wbImg(id,basket){
 }
 
 function tryNextWb(img,id,b){
-  if(b<35){
+  if(b<55){
     img.dataset.b=b+1;
     img.src=wbImg(id,b+1);
   }else{
@@ -110,10 +110,12 @@ function draw(){
       const b=booked.includes(g.id),el=document.createElement('article');
       el.className='card'+(b?' booked':'');
       let imgHtml='';
-      if(g.img){
-        imgHtml=`<img src="${g.img}" onerror="this.style.display='none'">`;
+      if(g.imgParts){
+        const src="https://"+g.imgParts.join("/");
+        imgHtml=`<img src="${src}" referrerpolicy="no-referrer" onerror="this.style.display='none'">`;
       }else if(g.wb){
-        imgHtml=`<img src="${wbImg(g.wb,1)}" onerror="tryNextWb(this,'${g.wb}',Number(this.dataset.b||1))">`;
+        const start=g.bStart||1;
+        imgHtml=`<img src="${wbImg(g.wb,start)}" data-b="${start}" onerror="tryNextWb(this,'${g.wb}',Number(this.dataset.b))">`;
       }
       el.innerHTML=`<div class="imgbox">${imgHtml}<div class="emo">${g.e}</div><div class="tags"><span class="st">${b?'Выбран':'Свободен'}</span><span class="sh">${g.s}</span></div></div><div class="cbody"><h3 class="ctit">${g.t}</h3>${g.n?`<p class="cnote">${g.n}</p>`:''}<div class="cprice">${g.p}</div><div class="acts"><a href="${getUrl(g)}" target="_blank" rel="noopener" class="btn bshop">${g.btn||'В магазин'}</a><button class="btn bsel" onclick="toggle('${g.id}')">${b?'Освободить':'Выбрать'}</button></div></div>`;
       grid.appendChild(el);
@@ -126,6 +128,3 @@ draw();
 </script>
 </body>
 </html>
-
-
-
